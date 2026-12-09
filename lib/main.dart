@@ -41,7 +41,7 @@ class _LudoHomeState extends State<LudoHome> {
 
   void _loadBanner() {
     _bannerAd = BannerAd(
-      adUnitId: 'ca-app-pub-3940256099942544/6300978111',
+      adUnitId: 'ca-app-pub-6630981980039775/3068757591',
       size: AdSize.banner,
       request: AdRequest(),
       listener: BannerAdListener(
