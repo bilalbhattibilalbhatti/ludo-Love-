@@ -30,7 +30,38 @@ class _LudoHomeState extends State<LudoHome> {
   int playerPos = 0;
   int computerPos = 0;
   String msg = "TAP DICE TO PLAY";
+  BannerAd? _bannerAd;
+  bool _isBannerLoaded = false;
 
+  @override
+  void initState() {
+    super.initState();
+    _loadBanner();
+  }
+
+  void _loadBanner() {
+    _bannerAd = BannerAd(
+      adUnitId: 'ca-app-pub-3940256099942544/6300978111',
+      size: AdSize.banner,
+      request: AdRequest(),
+      listener: BannerAdListener(
+        onAdLoaded: (ad) {
+          setState(() {
+            _isBannerLoaded = true;
+          });
+        },
+        onAdFailedToLoad: (ad, error) {
+          ad.dispose();
+        },
+      ),
+    )..load();
+  }
+
+  @override
+  void dispose() {
+    _bannerAd?.dispose();
+    super.dispose();
+  }
   void rollDice() {
     setState(() {
       dice = Random().nextInt(6) + 1;
