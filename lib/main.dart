@@ -117,7 +117,13 @@ class _LudoHomeState extends State<LudoHome> {
                 ElevatedButton(onPressed: () {}, child: Text('FRIENDS')),
               ],
             ),
-          ],
+              if (_isBannerLoaded && _bannerAd != null)
+                Container(
+                  alignment: Alignment.center,
+                  width: _bannerAd!.size.width.toDouble(),
+                  height: _bannerAd!.size.height.toDouble(),
+                  child: AdWidget(ad: _bannerAd!),
+                ),          ],
         ),
       ),
     );
